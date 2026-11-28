@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dein eigener Jarvis – KI-Sprachassistent, der lokal auf deinem Mac läuft</title>
+  <meta name="description" content="Ein Sprachassistent wie im Film – komplett auf deinem Mac, ohne Cloud, ohne Abo, ohne Programmieren. Trag dich auf die Warteliste ein.">
+  <style>
+    :root {
+      --bg: #020a18;
+      --bg2: #061a36;
+      --akzent: #2fd4ff;
+      --akzent2: #1e7bff;
+      --hell: #d9f6ff;
+      --text: #c3dcef;
+      --muted: #6f90ad;
+      --linie: #143a63;
+      --karte: rgba(6, 24, 50, 0.72);
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--bg2) 0%, var(--bg) 70%) fixed, var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    a { color: var(--akzent); }
+    .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+
+    /* Kopf */
+    header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .marke { font-family: var(--mono); font-weight: 700; letter-spacing: 0.4em; color: var(--akzent); font-size: 15px; }
+    .top a.knopf-klein { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-decoration: none;
+      border: 1px solid var(--linie); padding: 8px 14px; border-radius: 999px; color: var(--hell); }
+    .top a.knopf-klein:hover { border-color: var(--akzent); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+    .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; color: var(--akzent); text-transform: uppercase; }
+    h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; margin: 14px 0 18px; color: #fff; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--akzent); text-shadow: 0 0 30px rgba(47, 212, 255, 0.45); }
+    .lead { font-size: 20px; color: var(--hell); max-width: 34em; margin: 0 0 28px; }
+    .cta-zeile { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .knopf {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      background: var(--akzent); color: #02111f; font-weight: 700; font-size: 17px;
+      padding: 15px 26px; border-radius: 999px; box-shadow: 0 0 30px rgba(47, 212, 255, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .knopf:hover { transform: translateY(-1px); box-shadow: 0 0 44px rgba(47, 212, 255, 0.55); }
+    .klein { font-size: 14px; color: var(--muted); }
+
+    /* Reaktor (rein CSS) */
+    .reaktor { position: relative; aspect-ratio: 1; width: min(440px, 100%); margin-left: auto; }
+    .reaktor .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(47, 212, 255, 0.35); }
+    .reaktor .r1 { inset: 0; border-style: dashed; animation: drehen 40s linear infinite; }
+    .reaktor .r2 { inset: 9%; border: 6px solid transparent; border-top-color: var(--akzent); border-right-color: rgba(47,212,255,.3);
+      animation: drehen 9s linear infinite; filter: drop-shadow(0 0 8px var(--akzent)); }
+    .reaktor .r3 { inset: 20%; border: 2px dotted rgba(47, 212, 255, 0.6); animation: drehen 18s linear infinite reverse; }
+    .reaktor .r4 { inset: 30%; border: 10px solid rgba(30, 123, 255, 0.25); border-left-color: var(--akzent2); animation: drehen 6s linear infinite reverse; }
+    .reaktor .kern { position: absolute; inset: 38%; border-radius: 50%;
+      background: radial-gradient(circle, #e8fbff 0%, var(--akzent) 30%, rgba(30,123,255,.35) 62%, transparent 72%);
+      animation: atmen 3.2s ease-in-out infinite; }
+    .reaktor .label { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.35em; color: var(--akzent); white-space: nowrap; }
+    @keyframes drehen { to { transform: rotate(360deg); } }
+    @keyframes atmen { 0%, 100% { transform: scale(0.92); opacity: .85; } 50% { transform: scale(1.05); opacity: 1; } }
+
+    /* Abschnitte */
+    section { padding: 64px 0; border-top: 1px solid var(--linie); }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; color: #fff; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .unter { color: var(--muted); margin: 0 0 34px; max-width: 40em; }
+    .raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 16px; padding: 22px; }
+    .karte h3 { margin: 0 0 6px; color: var(--hell); font-size: 18px; }
+    .karte p { margin: 0; font-size: 15px; color: var(--text); }
+    .karte .nr { font-family: var(--mono); color: var(--akzent); font-size: 12px; letter-spacing: 0.15em; }
+    .zitat { font-family: var(--mono); font-size: 14px; color: var(--akzent); margin-top: 10px; display: block; }
+
+    .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    ul.haken { list-style: none; padding: 0; margin: 0; }
+    ul.haken li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px solid var(--linie); }
+    ul.haken li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 12px; height: 6px;
+      border-left: 2px solid var(--akzent); border-bottom: 2px solid var(--akzent); transform: rotate(-45deg); }
+
+    details { border-bottom: 1px solid var(--linie); padding: 16px 0; }
+    summary { cursor: pointer; color: var(--hell); font-weight: 600; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--akzent); font-family: var(--mono); }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 10px 0 0; }
+
+    .schluss { text-align: center; padding: 80px 0; }
+    .schluss .knopf { margin-top: 10px; }
+
+    footer { border-top: 1px solid var(--linie); padding: 30px 0 50px; font-size: 14px; color: var(--muted); }
+    footer h4 { color: var(--text); margin: 0 0 6px; font-size: 14px; }
+    .fuss-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+    @media (max-width: 820px) {
+      .hero, .zwei, .fuss-raster { grid-template-columns: 1fr; }
+      .reaktor { margin: 10px auto 0; width: min(320px, 90%); }
+      .raster { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .reaktor * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span class="marke">JARVIS</span>
+      <a class="knopf-klein warteliste" href="#warteliste">Warteliste</a>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <span class="kicker">Lokale KI für den Mac</span>
+          <h1>Dein eigener <em>Jarvis</em>.</h1>
+          <p class="lead">Ein Sprachassistent wie im Film – er läuft komplett auf deinem Mac. Ohne Cloud, ohne Abo, ohne eine Zeile Code.</p>
+          <div class="cta-zeile">
+            <a class="knopf warteliste" href="#warteliste">Auf die Warteliste →</a>
+            <span class="klein">Gratis · kein Spam · jederzeit abmelden</span>
+          </div>
+        </div>
+        <div class="reaktor" aria-hidden="true">
+          <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+          <div class="kern"></div>
+          <span class="label">HEY JARVIS</span>
+        </div>
+      </div>
+
+      <section>
+        <h2>Was dein Jarvis kann</h2>
+        <p class="unter">Das läuft heute schon – auf einem ganz normalen MacBook.</p>
+        <div class="raster">
+          <div class="karte"><span class="nr">01</span><h3>Hört aufs Wort</h3><p>Sag «Hey Jarvis» oder klatsch zweimal – und rede einfach los. Er lässt dich ausreden, auch mit Denkpausen.</p><span class="zitat">«Was steht heute an?»</span></div>
+          <div class="karte"><span class="nr">02</span><h3>Merkt sich Dinge</h3><p>Er lernt aus euren Gesprächen und erinnert sich an das, was dir wichtig ist.</p><span class="zitat">«Merk dir, dass …»</span></div>
+          <div class="karte"><span class="nr">03</span><h3>Sucht im Internet</h3><p>Aktuelle News, Öffnungszeiten, Preise – er sucht selbst und nennt die Quelle.</p><span class="zitat">«Was gibt es Neues?»</span></div>
+          <div class="karte"><span class="nr">04</span><h3>Sieht deinen Bildschirm</h3><p>Fehlermeldung vorlesen, Artikel zusammenfassen, Fenster erklären – auf deine Bitte.</p><span class="zitat">«Fass mir diese Seite zusammen»</span></div>
+          <div class="karte"><span class="nr">05</span><h3>Hilft im Alltag</h3><p>Termine, Ideen in Apple Notizen, Wetter, Zugverbindungen, Apps öffnen, Flüge suchen.</p><span class="zitat">«Wann fährt der nächste Zug nach Bern?»</span></div>
+          <div class="karte"><span class="nr">06</span><h3>Auch unterwegs</h3><p>Per Telegram vom iPhone: Sprachnachricht schicken, gesprochene Antwort zurück.</p><span class="zitat">🎙 Sprachnachricht</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="zwei">
+          <div>
+            <h2>Deine Daten bleiben bei dir</h2>
+            <p class="unter">Die KI, die Spracherkennung und die Stimme laufen direkt auf deinem Mac. Deine Gespräche landen bei keinem Anbieter.</p>
+          </div>
+          <ul class="haken">
+            <li>Lokale KI-Modelle – keine Gebühren pro Frage</li>
+            <li>Kein Abo, keine Cloud-Konten nötig</li>
+            <li>Heikle Aktionen nur nach deinem «Ja»</li>
+            <li>Nur wenn du etwas im Web suchst, geht eine Suchanfrage raus</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <div class="zwei">
+          <div>
+            <h2>Was geplant ist</h2>
+            <p class="unter">Ein Starter-Paket, mit dem du deinen eigenen Jarvis an einem Nachmittag einrichtest – Schritt für Schritt, auf Deutsch, ohne Vorwissen. Was genau drin ist, entscheiden die Leute auf der Warteliste mit.</p>
+          </div>
+          <ul class="haken">
+            <li>Fertiger Jarvis zum Herunterladen</li>
+            <li>Anleitung Schritt für Schritt (Deutsch)</li>
+            <li>Erweiterungen: Telegram, Browser, Gedächtnis</li>
+            <li>Updates, wenn neue Fähigkeiten dazukommen</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Häufige Fragen</h2>
+        <details><summary>Was brauche ich dafür?</summary><p>Einen Mac mit Apple-Chip (M1 oder neuer). Am besten mit 32 GB Arbeitsspeicher für das grosse KI-Modell; mit 16 GB läuft eine kleinere Variante.</p></details>
+        <details><summary>Muss ich programmieren können?</summary><p>Nein. Du kopierst ein paar Befehle nach Anleitung – das war’s.</p></details>
+        <details><summary>Kostet der Betrieb etwas?</summary><p>Nein. Alle Bausteine sind gratis und laufen lokal. Es gibt keine Gebühren pro Frage.</p></details>
+        <details><summary>Gibt es das auch für Windows?</summary><p>Vorerst nur für den Mac. Wenn viele auf der Warteliste Windows nutzen, schauen wir uns das an – sag es uns im Formular.</p></details>
+        <details><summary>Was kostet das Starter-Paket?</summary><p>Steht noch nicht fest. Im Formular kannst du angeben, was es dir wert wäre.</p></details>
+      </section>
+
+      <div class="schluss" id="warteliste">
+        <h2>Bau dir deinen eigenen Jarvis</h2>
+        <p class="unter" style="margin: 0 auto 18px">Trag dich ein – du erfährst als Erstes, wann es losgeht, und kannst mitbestimmen, was ins Paket kommt.</p>
+        <a class="knopf warteliste" href="#warteliste" id="haupt-knopf">Auf die Warteliste →</a>
+        <p class="klein" style="margin-top:14px">Dauert 1 Minute · Gratis · jederzeit abmelden</p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="fuss-raster">
+        <div>
+          <h4>Kontakt</h4>
+          <span id="kontakt-name">Marcel Duong</span>, <span id="kontakt-ort">Basel</span><br>
+          <a id="kontakt-mail" href="mailto:deinjarvis@proton.me">deinjarvis@proton.me</a>
+        </div>
+        <div>
+          <h4>Datenschutz</h4>
+          Für die Warteliste nutzen wir Tally (Tally BV, Belgien – Daten werden in Europa gespeichert).
+          Deine Angaben verwenden wir nur, um dich über dieses Projekt zu informieren. Du kannst jederzeit
+          per E-Mail verlangen, dass wir sie löschen. Diese Seite setzt keine Cookies und kein Tracking ein.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ▼ Hier den Link zu deinem Tally-Formular eintragen (z.B. https://tally.so/r/abc123)
+    const WARTELISTE = "https://tally.so/r/8Nxrox";
+    if (WARTELISTE) {
+      document.querySelectorAll("a.warteliste").forEach((a) => {
+        a.href = WARTELISTE;
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
+    }
+  </script>
+</body>
+</html>
